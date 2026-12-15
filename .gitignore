@@ -12,5 +12,6 @@ node_modules/
 ### WordPress ###
 /languages/*.pot
 /languages/*.mo
+/languages/*.po~
 ### Tmp ###
 /_tmp/

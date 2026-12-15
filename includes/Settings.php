@@ -65,7 +65,7 @@ class Settings
 
     public function adminMenu()
     {
-        add_options_page(__('Multilanguage', 'rrze-multilang'), __('Multilanguage', 'rrze-multilang'), 'manage_options', $this->menuPage, [$this, 'optionsPage']);
+        add_options_page(__('RRZE Multilang', 'rrze-multilang'), __('RRZE Multilang', 'rrze-multilang'), 'manage_options', $this->menuPage, [$this, 'optionsPage']);
     }
 
     public function optionsPage()

@@ -1,6 +1,6 @@
 import { PluginDocumentSettingPanel } from "@wordpress/edit-post";
-import { PanelRow, Button, Spinner } from "@wordpress/components";
-import { useState } from "@wordpress/element";
+import { PanelRow, Button, SelectControl, Spinner } from "@wordpress/components";
+import { useEffect, useRef, useState } from "@wordpress/element";
 import { dispatch, useSelect } from "@wordpress/data";
 import { sprintf, __ } from "@wordpress/i18n";
 import apiFetch from "@wordpress/api-fetch";
@@ -18,17 +18,111 @@ export default function LanguagePanel() {
         );
     });
 
+    const editedMeta = useSelect((select) =>
+        select("core/editor").getEditedPostAttribute("meta")
+    );
+
     if (rrzeMultilang.localizablePostTypes.indexOf(currentPost.type) == -1) {
         return <></>;
     }
 
     const [translations, setTranslations] = useState(currentPost.translations);
+    const [candidates, setCandidates] = useState({});
+    const [savedLocale, setSavedLocale] = useState(
+        currentPost.meta?.["_rrze_multilang_single_locale"] || currentPost.locale
+    );
+    const [locale, setLocale] = useState(
+        editedMeta?.["_rrze_multilang_single_locale"] || currentPost.locale
+    );
+    const [savingLocale, setSavingLocale] = useState(false);
+    const wasAutoDraft = useRef(currentPost.status === "auto-draft");
+
+    useEffect(() => {
+        if (wasAutoDraft.current && currentPost.status !== "auto-draft") {
+            wasAutoDraft.current = false;
+            setSavedLocale(
+                currentPost.meta?.["_rrze_multilang_single_locale"] || locale
+            );
+        }
+    }, [currentPost.status, currentPost.meta, locale]);
+    const languageOptions = Object.entries(rrzeMultilang.availableLanguages)
+        .filter(([code]) => code === locale || !translations[code]?.postId)
+        .map(([value, label]) => ({ value, label }));
+
+    useEffect(() => {
+        if (!currentPost.id || currentPost.status === "auto-draft" || locale !== savedLocale) {
+            return;
+        }
+
+        let active = true;
+        Object.keys(rrzeMultilang.availableLanguages).forEach((code) => {
+            if (translations[code]?.postId || code === locale) {
+                return;
+            }
+            apiFetch({
+                path: `/rrze-multilang/v1/posts/${currentPost.id}/translation-candidates/${code}`,
+            }).then((posts) => {
+                if (active) {
+                    setCandidates((previous) => ({ ...previous, [code]: posts }));
+                }
+            }).catch((error) => {
+                if (active) {
+                    setCandidates((previous) => ({ ...previous, [code]: null }));
+                    dispatch("core/notices").createErrorNotice(error.message, { type: "snackbar" });
+                }
+            });
+        });
+        return () => { active = false; };
+    }, [currentPost.id, currentPost.status, locale, savedLocale, translations]);
 
     const PostLanguage = () => {
         return (
             <PanelRow>
-                <span>{__("Language", "rrze-multilang")}</span>
-                <div>{getLanguage(currentPost.locale)}</div>
+                <SelectControl
+                    label={__("Language", "rrze-multilang")}
+                    value={locale}
+                    options={languageOptions}
+                    disabled={savingLocale}
+                    onChange={(value) => {
+                        if (!rrzeMultilang.availableLanguages[value] || savingLocale) {
+                            return;
+                        }
+
+                        setLocale(value);
+                        setCandidates({});
+
+                        if (currentPost.status === "auto-draft") {
+                            dispatch("core/editor").editPost({
+                                meta: {
+                                    ...editedMeta,
+                                    _rrze_multilang_single_locale: value,
+                                },
+                            });
+                            return;
+                        }
+
+                        setSavingLocale(true);
+                        apiFetch({
+                            path: `/rrze-multilang/v1/posts/${currentPost.id}/locale`,
+                            method: "POST",
+                            data: { locale: value },
+                        }).then((response) => {
+                            setSavedLocale(response.locale);
+                            rrzeMultilang.currentPost.lang = response.lang;
+                            dispatch("core/editor").editPost({
+                                meta: {
+                                    ...editedMeta,
+                                    _rrze_multilang_single_locale: response.locale,
+                                },
+                            });
+                        }).catch((error) => {
+                            setLocale(savedLocale);
+                            dispatch("core/notices").createErrorNotice(error.message, {
+                                type: "snackbar",
+                            });
+                        }).finally(() => setSavingLocale(false));
+                    }}
+                />
             </PanelRow>
         );
     };
@@ -68,13 +162,46 @@ export default function LanguagePanel() {
 
         return (
             <PanelRow>
-                <span>{__("Translations", "rrze-multilang")}</span>
-                <ListItems listItems={listItems} />
+                <div style={{ width: "100%" }}>
+                    <strong style={{ display: "block" }}>
+                        {__("Translations", "rrze-multilang")}
+                    </strong>
+                    <ListItems listItems={listItems} />
+                </div>
             </PanelRow>
         );
     };
 
     const AddTranslation = () => {
+        const linkTranslation = (code, postId) => {
+            if (!postId) {
+                return;
+            }
+            setTranslations((previous) => ({
+                ...previous,
+                [code]: { ...previous[code], creating: true },
+            }));
+            apiFetch({
+                path: `/rrze-multilang/v1/posts/${currentPost.id}/translations/${code}/link/${postId}`,
+                method: "POST",
+            }).then((post) => {
+                setTranslations((previous) => ({
+                    ...previous,
+                    [code]: { ...post, creating: false },
+                }));
+                dispatch("core/notices").createInfoNotice(
+                    __("Translation linked.", "rrze-multilang"),
+                    { type: "snackbar", speak: true }
+                );
+            }).catch((error) => {
+                setTranslations((previous) => ({
+                    ...previous,
+                    [code]: { ...previous[code], creating: false },
+                }));
+                dispatch("core/notices").createErrorNotice(error.message, { type: "snackbar" });
+            });
+        };
+
         const addTranslation = (locale) => {
             const translationsAlt = { ...translations };
 
@@ -118,22 +245,66 @@ export default function LanguagePanel() {
 
         const listItems = [];
 
-        Object.entries(translations).forEach(([key, value]) => {
-            if (value.postId) {
+        Object.keys(rrzeMultilang.availableLanguages).forEach((key) => {
+            const value = translations[key] || {};
+            if (value.postId || key === locale) {
                 return;
             }
 
+            const linkLabel = sprintf(
+                /* translators: %s: Language name. */
+                __("Link existing %s translation", "rrze-multilang"),
+                getLanguage(key)
+            );
+
             listItems.push(
                 <li key={key}>
+                    <strong style={{ display: "block", marginBottom: "8px" }}>
+                        {linkLabel}
+                    </strong>
+                    {candidates[key] === undefined && <Spinner />}
+                    {Array.isArray(candidates[key]) && candidates[key].length === 0 && (
+                        <p style={{ marginBottom: 0 }}>
+                            {sprintf(
+                                /* translators: %s: Language name. */
+                                __("No posts found in %s", "rrze-multilang"),
+                                getLanguage(key)
+                            )}
+                        </p>
+                    )}
+                    {Array.isArray(candidates[key]) && candidates[key].length > 0 && (
+                        <SelectControl
+                            label={linkLabel}
+                            hideLabelFromVision
+                            value=""
+                            options={[
+                                { value: "", label: __("Select a post", "rrze-multilang") },
+                                ...candidates[key].map((post) => ({
+                                    value: String(post.id),
+                                    label: post.title,
+                                })),
+                            ]}
+                            disabled={value.creating || savingLocale || locale !== savedLocale}
+                            onChange={(postId) => linkTranslation(key, postId)}
+                        />
+                    )}
                     <Button
                         isSecondary
+                        style={{
+                            marginTop: "8px",
+                            whiteSpace: "normal",
+                            height: "auto",
+                            maxWidth: "100%",
+                            textAlign: "center",
+                        }}
+                        disabled={value.creating || savingLocale || locale !== savedLocale}
                         onClick={() => {
                             addTranslation(key);
                         }}
                     >
                         {sprintf(
                             /* translators: %s: Language name. */
-                            __("Add %s", "rrze-multilang"),
+                            __("Add new %s translation", "rrze-multilang"),
                             getLanguage(key)
                         )}
                     </Button>

@@ -40,6 +40,45 @@ class RestApi
 
         register_rest_route(
             'rrze-multilang/v1',
+            '/posts/(?P<id>\d+)/locale',
+            [
+                'methods' => \WP_REST_Server::EDITABLE,
+                'callback' => [$this, 'restUpdatePostLocale'],
+                'permission_callback' => function (\WP_REST_Request $request) {
+                    return current_user_can('edit_post', (int) $request['id']);
+                },
+            ]
+        );
+
+        register_rest_route(
+            'rrze-multilang/v1',
+            '/posts/(?P<id>\d+)/translation-candidates/(?P<locale>' . $localePattern . ')',
+            [
+                'methods' => \WP_REST_Server::READABLE,
+                'callback' => [$this, 'restTranslationCandidates'],
+                'permission_callback' => function (\WP_REST_Request $request) {
+                    return current_user_can('edit_post', (int) $request['id'])
+                        && current_user_can('rrze_multilang_access_locale', $request['locale']);
+                },
+            ]
+        );
+
+        register_rest_route(
+            'rrze-multilang/v1',
+            '/posts/(?P<id>\d+)/translations/(?P<locale>' . $localePattern . ')/link/(?P<candidate>\d+)',
+            [
+                'methods' => \WP_REST_Server::CREATABLE,
+                'callback' => [$this, 'restLinkPostTranslation'],
+                'permission_callback' => function (\WP_REST_Request $request) {
+                    return current_user_can('edit_post', (int) $request['id'])
+                        && current_user_can('edit_post', (int) $request['candidate'])
+                        && current_user_can('rrze_multilang_access_locale', $request['locale']);
+                },
+            ]
+        );
+
+        register_rest_route(
+            'rrze-multilang/v1',
             '/posts/(?P<id>\d+)/translations/(?P<locale>' . $localePattern . ')',
             [
                 'methods' => \WP_REST_Server::CREATABLE,
@@ -59,6 +98,114 @@ class RestApi
                 },
             ]
         );
+    }
+
+    public function restUpdatePostLocale(\WP_REST_Request $request)
+    {
+        $post = get_post((int) $request['id']);
+        $locale = $request->get_param('locale');
+
+        if (
+            !$post
+            || !Post::isLocalizablePostType($post->post_type)
+            || $post->post_status === 'auto-draft'
+            || !is_string($locale)
+            || !Locale::isAvailableLocale($locale)
+            || !current_user_can('rrze_multilang_access_locale', $locale)
+        ) {
+            return new \WP_Error('rrze_multilang_locale_invalid', __('The requested locale is not available.', 'rrze-multilang'), ['status' => 400]);
+        }
+
+        $translations = Post::getPostTranslations($post->ID);
+        if (isset($translations[$locale])) {
+            return new \WP_Error('rrze_multilang_locale_occupied', __('A translation already exists in this language.', 'rrze-multilang'), ['status' => 409]);
+        }
+
+        if (!update_post_meta($post->ID, '_rrze_multilang_single_locale', $locale)
+            && get_post_meta($post->ID, '_rrze_multilang_single_locale', true) !== $locale) {
+            return new \WP_Error('rrze_multilang_locale_save_failed', __('Failed to save the language.', 'rrze-multilang'), ['status' => 500]);
+        }
+
+        return rest_ensure_response([
+            'locale' => $locale,
+            'lang' => Locale::langSlug($locale),
+        ]);
+    }
+
+    private function validTranslationPair($post, $candidate, $locale)
+    {
+        return $post && $candidate
+            && $post->ID !== $candidate->ID
+            && Post::isLocalizablePostType($post->post_type)
+            && $post->post_type === $candidate->post_type
+            && Locale::isAvailableLocale($locale)
+            && Post::getPostLocale($candidate->ID) === $locale
+            && Post::getPostLocale($post->ID) !== $locale
+            && !in_array($candidate->post_status, ['trash', 'auto-draft'], true)
+            && !Post::getPostTranslations($candidate->ID)
+            && !isset(Post::getPostTranslations($post->ID)[$locale]);
+    }
+
+    public function restTranslationCandidates(\WP_REST_Request $request)
+    {
+        $post = get_post((int) $request['id']);
+        $locale = $request['locale'];
+
+        if (!$post || !Post::isLocalizablePostType($post->post_type) || !Locale::isAvailableLocale($locale)) {
+            return new \WP_Error('rrze_multilang_invalid_request', __('Invalid translation request.', 'rrze-multilang'), ['status' => 400]);
+        }
+
+        $query = new \WP_Query([
+            'post_type' => $post->post_type,
+            'post_status' => array_diff(get_post_stati(), ['trash', 'auto-draft', 'inherit']),
+            'posts_per_page' => -1,
+            'fields' => 'ids',
+            'rrze_multilang_suppress_locale_query' => true,
+        ]);
+
+        $candidates = [];
+        foreach ($query->posts as $candidateId) {
+            if (!current_user_can('edit_post', $candidateId)) {
+                continue;
+            }
+            $candidate = get_post($candidateId);
+            if ($this->validTranslationPair($post, $candidate, $locale)) {
+                $candidates[] = [
+                    'id' => $candidateId,
+                    'title' => $candidate->post_title ?: __('(no title)', 'rrze-multilang'),
+                ];
+            }
+        }
+
+        return rest_ensure_response($candidates);
+    }
+
+    public function restLinkPostTranslation(\WP_REST_Request $request)
+    {
+        $post = get_post((int) $request['id']);
+        $candidate = get_post((int) $request['candidate']);
+        $locale = $request['locale'];
+
+        if (!$this->validTranslationPair($post, $candidate, $locale)) {
+            return new \WP_Error('rrze_multilang_invalid_translation', __('This post cannot be linked as a translation.', 'rrze-multilang'), ['status' => 400]);
+        }
+
+        $source = get_post_meta($post->ID, '_rrze_multilang_single_source', true);
+        if (!$source) {
+            $source = get_the_guid($post->ID) ?: (string) $post->ID;
+            update_post_meta($post->ID, '_rrze_multilang_single_source', $source);
+            foreach (Post::getPostTranslations($post->ID) as $translation) {
+                update_post_meta($translation->ID, '_rrze_multilang_single_source', $source);
+            }
+        }
+
+        update_post_meta($candidate->ID, '_rrze_multilang_single_source', $source);
+
+        return rest_ensure_response([
+            'postId' => $candidate->ID,
+            'postTitle' => $candidate->post_title ?: __('(no title)', 'rrze-multilang'),
+            'editLink' => get_edit_post_link($candidate->ID, 'raw'),
+        ]);
     }
 
     public function restLanguages(\WP_REST_Request $request)

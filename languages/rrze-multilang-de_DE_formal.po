@@ -3,151 +3,184 @@ msgstr ""
 "Project-Id-Version: RRZE Multilang 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rrze-multilang\n"
 "POT-Creation-Date: 2025-09-05T15:33:57+00:00\n"
-"PO-Revision-Date: 2025-09-05 17:35+0200\n"
+"PO-Revision-Date: 2026-12-15 16:14+0000\n"
 "Last-Translator: \n"
-"Language-Team: \n"
-"Language: de\n"
+"Language-Team: Deutsch (Sie)\n"
+"Language: de_DE_formal\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.7\n"
+"X-Generator: Loco https://localise.biz/\n"
 "X-Domain: rrze-multilang\n"
+"X-Loco-Version: 2.8.11; wp-7.2; php-8.3.30\n"
+"X-Loco-Fallback: de_DE\n"
+"X-Loco-Template: languages/rrze-multilang-de_DE.po\n"
+"X-Loco-Template-Mode: PO,JSON"
 
-#. Plugin Name of the plugin
-#: rrze-multilang.php
-msgid "RRZE Multilang"
-msgstr "RRZE Multilang"
+#. translators: %s: The user website default language.
+#: includes/Single/Users.php:104
+msgid "%s &mdash; Default Language"
+msgstr "%s &mdash; Standardsprache"
 
-#. Plugin URI of the plugin
-#: rrze-multilang.php
-msgid "https://github.com/RRZE-Webteam/rrze-multilang"
-msgstr "https://github.com/RRZE-Webteam/rrze-multilang"
+#: includes/Settings.php:322
+msgid "&mdash; None &mdash;"
+msgstr "&mdash; Keine &mdash;"
 
-#. Description of the plugin
-#: rrze-multilang.php
-msgid "Multilanguage plugin for WordPress."
-msgstr "Mehrsprachiges Plugin für WordPress."
+#: includes/Settings.php:137
+msgid "&mdash; Select &mdash;"
+msgstr "&mdash; Auswählen &mdash;"
 
-#. Author of the plugin
-#: rrze-multilang.php
-msgid "RRZE Webteam"
-msgstr "RRZE-Webteam"
+#: includes/Single/TermsListTable.php:121
+msgid "&mdash; Select Language &mdash;"
+msgstr "&mdash; Sprache auswählen &mdash;"
+
+#: includes/Single/RestApi.php:175 includes/Single/RestApi.php:206
+msgid "(no title)"
+msgstr "(kein Titel)"
+
+#. translators: %s: The language of the added translation.
+#: includes/Single/RestApi.php:434
+msgid "A %s translation has been added."
+msgstr "Eine %s-Übersetzung wurde hinzugefügt."
+
+#. translators: %s: the blog name
+#: includes/Multiple/RestApi.php:283 build/block-editor-multiple.js:4
+#: build/block-editor-multiple.js:1 src/block-editor/multiple/render.js:1
+msgid "A copy has been added to %s."
+msgstr "Eine Kopie wurde zu %s hinzugefügt."
+
+#: includes/Single/RestApi.php:121
+msgid "A translation already exists in this language."
+msgstr "Es gibt bereits eine Übersetzung in dieser Sprache."
+
+#: src/block-editor/single/render.js:1
+msgid "Add %s"
+msgstr "%s hinzufügen"
+
+#: includes/Multiple/Metabox.php:130
+msgid "Add a Copy"
+msgstr "Kopie erstellen"
+
+#: build/block-editor-multiple.js:4 build/block-editor-multiple.js:1
+#: src/block-editor/multiple/render.js:1
+msgid "Add Copy"
+msgstr "Kopie erstellen"
+
+#. translators: %s: Language name.
+#: build/block-editor-single.js:3 build/block-editor-single.js:1
+msgid "Add new %s translation"
+msgstr "Neue Übersetzung für %s hinzufügen"
+
+#: includes/Single/Metabox.php:120 includes/Single/Metabox.php:141
+msgid "Add Translation"
+msgstr "Übersetzung hinzufügen"
+
+#: includes/Settings.php:104
+msgid "Available languages"
+msgstr "Verfügbare Sprachen"
+
+#: includes/Settings.php:114
+msgid "Available Websites"
+msgstr "Verfügbare Websites"
+
+#: includes/Settings.php:38
+msgid "Categories"
+msgstr "Kategorien"
+
+#: includes/Settings.php:149
+msgid "Connected to the following main website:"
+msgstr "Verbunden mit der folgenden Haupt-Website:"
+
+#: includes/Settings.php:107 includes/Settings.php:134
+msgid "Connection Type"
+msgstr "Verbindungstyp"
+
+#: includes/Settings.php:35
+msgid "Content Images"
+msgstr "Inhaltsbilder"
+
+#: includes/Single/TermsListTable.php:21
+msgid "Context"
+msgstr "Kontext"
+
+#: includes/Settings.php:113
+msgid "Copy"
+msgstr "Kopieren"
+
+#: build/block-editor-multiple.js:3 build/block-editor-multiple.js:1
+#: src/block-editor/multiple/render.js:1
+msgid "Copy To"
+msgstr "Kopieren nach"
+
+#: includes/Multiple/Metabox.php:109
+msgid "Copy To:"
+msgstr "Kopieren nach:"
+
+#: includes/Settings.php:301
+msgid "Default Language"
+msgstr "Standardsprache"
+
+#: includes/Settings.php:103 includes/Settings.php:110
+msgid "Default Page"
+msgstr "Standardseite"
+
+#: includes/Settings.php:123
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+#. translators: followed by available languages list
+#: includes/Single/NavMenu.php:78
+msgid "Displayed on pages in"
+msgstr "Angezeigt auf Seiten in"
+
+#. translators: %s: The translated post language.
+#: includes/Single/Post.php:847
+msgid "Edit %s translation"
+msgstr "%s-Übersetzung bearbeiten"
+
+#: build/block-editor-single.js:2 src/block-editor/single/render.js:1
+#: build/block-editor-single.js:1
+msgid "Edit Post"
+msgstr "Post bearbeiten"
+
+#: includes/Multiple/RestApi.php:256
+msgid "Failed to copy a post."
+msgstr "Fehler beim Kopieren eines Posts."
+
+#: includes/Single/RestApi.php:377
+msgid "Failed to duplicate a post."
+msgstr "Fehler beim Duplizieren eines Posts."
+
+#: includes/Single/RestApi.php:126
+msgid "Failed to save the language."
+msgstr "Sprache konnte nicht gespeichert werden."
+
+#: includes/Settings.php:36
+msgid "Featured Image"
+msgstr "Beitragsbild"
 
 #. Author URI of the plugin
 #: rrze-multilang.php
 msgid "https://blogs.fau.de/webworking/"
 msgstr "https://blogs.fau.de/webworking/"
 
-#: includes/Functions.php:124
-msgid "Site Title"
-msgstr "Website-Titel"
+#. Plugin URI of the plugin
+#: rrze-multilang.php
+msgid "https://github.com/RRZE-Webteam/rrze-multilang"
+msgstr "https://github.com/RRZE-Webteam/rrze-multilang"
 
-#: includes/Functions.php:136
-msgid "Tagline"
-msgstr "Tagline"
-
-#: includes/Main.php:81
-msgid "Settings"
-msgstr "Einstellungen"
-
-#. translators: accessibility text
-#: includes/Multiple/Main.php:158 includes/Single/Main.php:253
-#: includes/Single/Metabox.php:91
-msgid "Opens in a new window."
-msgstr "Wird in einem neuen Fenster geöffnet."
-
-#: includes/Multiple/Main.php:159 includes/Single/Main.php:254
-msgid "The changes you made will be lost if you navigate away from this page."
-msgstr ""
-"Die von Ihnen vorgenommenen Änderungen gehen verloren, wenn Sie von dieser "
-"Seite weg navigieren."
+#: includes/Single/RestApi.php:155
+msgid "Invalid translation request."
+msgstr "Ungültige Übersetzungsanfrage."
 
 #: includes/Multiple/Metabox.php:35 includes/Single/Metabox.php:28
 #: includes/Single/Metabox.php:62 build/block-editor-multiple.js:4
-#: build/block-editor-single.js:1 build/block-editor-single.js:2
-#: src/block-editor/multiple/render.js:274 src/block-editor/single/render.js:30
-#: src/block-editor/single/render.js:159
+#: build/block-editor-single.js:1 build/block-editor-single.js:3
+#: build/block-editor-multiple.js:1 src/block-editor/multiple/render.js:1
+#: src/block-editor/single/render.js:1
 msgid "Language"
 msgstr "Sprache"
-
-#: includes/Multiple/Metabox.php:51 build/block-editor-multiple.js:1
-#: src/block-editor/multiple/render.js:44
-msgid "There are no websites available for translations."
-msgstr "Für Übersetzungen stehen keine Websites zur Verfügung."
-
-#: includes/Multiple/Metabox.php:92
-msgid "Update Links"
-msgstr "Verknüpfungen aktualisieren"
-
-#: includes/Multiple/Metabox.php:109
-msgid "Copy To:"
-msgstr "Kopieren nach:"
-
-#: includes/Multiple/Metabox.php:130
-msgid "Add a Copy"
-msgstr "Kopie erstellen"
-
-#: includes/Multiple/Post.php:37 includes/Single/Post.php:745
-#: includes/Single/TermsListTable.php:20
-msgid "Translation"
-msgstr "Übersetzung"
-
-#: includes/Multiple/Post.php:121
-msgid "No title"
-msgstr "Kein Titel"
-
-#: includes/Multiple/RestApi.php:43
-msgid "You are not allowed to link posts."
-msgstr "Sie dürfen keine Posts verknüpfen."
-
-#: includes/Multiple/RestApi.php:64
-msgid "You are not allowed to access posts in the requested copy."
-msgstr "Sie dürfen nicht auf Posts in der angeforderten Kopie zugreifen."
-
-#: includes/Multiple/RestApi.php:83 includes/Multiple/RestApi.php:154
-#: includes/Multiple/RestApi.php:215 includes/Single/RestApi.php:91
-#: includes/Single/RestApi.php:113 includes/Single/RestApi.php:202
-msgid "The requested post was not found."
-msgstr "Der angeforderte Post wurde nicht gefunden."
-
-#: includes/Multiple/RestApi.php:91 includes/Multiple/RestApi.php:162
-#: includes/Multiple/RestApi.php:225 includes/Single/RestApi.php:99
-#: includes/Single/RestApi.php:210
-msgid "The requested post type is not localizable."
-msgstr "Der angeforderte Post-Type ist nicht übersetzbar."
-
-#: includes/Multiple/RestApi.php:106
-msgid "Please select an available post."
-msgstr "Bitte wählen Sie einen verfügbaren Post aus."
-
-#: includes/Multiple/RestApi.php:204 includes/Multiple/RestApi.php:238
-msgid "The requested website is not available."
-msgstr "Die angeforderte Website ist nicht verfügbar."
-
-#: includes/Multiple/RestApi.php:246
-msgid "You are not allowed to copy posts to the requested website."
-msgstr "Sie dürfen keine Posts auf der angeforderten Website kopieren."
-
-#: includes/Multiple/RestApi.php:256
-msgid "Failed to copy a post."
-msgstr "Fehler beim Kopieren eines Posts."
-
-#. translators: %s: the blog name
-#: includes/Multiple/RestApi.php:283 build/block-editor-multiple.js:4
-#: src/block-editor/multiple/render.js:179
-#, php-format
-msgid "A copy has been added to %s."
-msgstr "Eine Kopie wurde zu %s hinzugefügt."
-
-#: includes/Multiple/Sites.php:34 build/block-editor-single.js:1
-#: src/block-editor/single/render.js:65
-msgid "None"
-msgstr "Keiner"
-
-#: includes/Multiple/Sites.php:92
-msgid "Select"
-msgstr "Auswählen"
 
 #: includes/Multiple/Switcher.php:91 includes/Multiple/SwitcherWidget.php:19
 #: includes/Single/Switcher.php:90 includes/Single/SwitcherWidget.php:19
@@ -159,38 +192,283 @@ msgstr "Sprachwechsler"
 msgid "Language switcher widget."
 msgstr "Sprachwechsler-Widget."
 
-#: includes/Multiple/SwitcherWidget.php:58
-#: includes/Single/SwitcherWidget.php:58
-msgid "Title:"
-msgstr "Titel:"
+#. translators: %s: Language name.
+#: build/block-editor-single.js:2 build/block-editor-single.js:1
+msgid "Link existing %s translation"
+msgstr "Verknüpfe bestehende Übersetzung in %s"
 
-#: includes/Settings.php:35
-msgid "Content Images"
-msgstr "Inhaltsbilder"
+#. translators: 1: the post title, 2: the blog name
+#: build/block-editor-multiple.js:2 build/block-editor-multiple.js:1
+#: src/block-editor/multiple/render.js:1
+msgid "Linked to %1$s on %2$s."
+msgstr "Mit %1$s auf %2$s verknüpft."
 
-#: includes/Settings.php:36
-msgid "Featured Image"
-msgstr "Beitragsbild"
+#: includes/Settings.php:139 includes/Settings.php:237
+msgid "Main Website"
+msgstr "Hauptwebsite"
+
+#: includes/Settings.php:96 includes/Settings.php:122
+msgid "Multilanguage Mode"
+msgstr "Mehrsprachigkeits-Modus"
+
+#. Description of the plugin
+#: rrze-multilang.php
+msgid "Multilanguage plugin for WordPress."
+msgstr "Mehrsprachigkeits-Plugin für WordPress."
+
+#: includes/Settings.php:74
+msgid "Multilanguage Settings"
+msgstr "RRZE-Multilang Einstellungen"
+
+#: includes/Settings.php:126
+msgid "Multiple Websites"
+msgstr "Mehrere Websites"
+
+#: includes/Multiple/Post.php:121
+msgid "No title"
+msgstr "Kein Titel"
+
+#. translators: %s: Language name.
+#: build/block-editor-single.js
+msgid "No posts found in %s"
+msgstr "Keine Beiträge in %s gefunden"
+
+#: includes/Multiple/Sites.php:34 build/block-editor-single.js:1
+#: src/block-editor/single/render.js:1
+msgid "None"
+msgstr "Keine"
+
+#: includes/Settings.php:229
+msgid ""
+"Note: It is only possible to connect the websites that have activated the "
+"plugin in \"Multiple Websites\" mode and in which you are an administrator."
+msgstr ""
+"Hinweis: Es ist nur möglich, Websites zu verbinden, die das Plugin im Modus "
+"“Mehrere Websites” aktiviert haben und in denen Sie Administrator sind."
+
+#. translators: accessibility text
+#: includes/Multiple/Main.php:158 includes/Single/Main.php:253
+#: includes/Single/Metabox.php:91
+msgid "Opens in a new window."
+msgstr "Wird in einem neuen Fenster geöffnet."
+
+#: includes/Single/TermsListTable.php:19
+msgid "Original"
+msgstr "Original"
+
+#: includes/Multiple/RestApi.php:106
+msgid "Please select an available post."
+msgstr "Bitte wählen Sie einen verfügbaren Post aus."
+
+#. translators: 1: The plugin name, 2: The error string.
+#: rrze-multilang.php:180
+msgid "Plugins: %1$s: %2$s"
+msgstr "Plugins: %1$s: %2$s"
+
+#: includes/Settings.php:102 includes/Settings.php:109
+msgid "Post Types"
+msgstr "Post-Types"
+
+#. Plugin Name of the plugin
+#: rrze-multilang.php includes/Settings.php:68
+msgid "RRZE Multilang"
+msgstr "RRZE Multilang"
+
+#. Author of the plugin
+#: rrze-multilang.php
+msgid "RRZE Webteam"
+msgstr "RRZE-Webteam"
+
+#. translators: %s: The search term.
+#: includes/Single/Tools.php:70
+msgid "Search results for &#8220;%s&#8221;"
+msgstr "Suchergebnisse für &#8220;%s&#8221;"
+
+#: includes/Single/Tools.php:85
+msgid "Search Translation"
+msgstr "Suche Übersetzung"
+
+#: includes/Settings.php:140
+msgid "Secondary Website"
+msgstr "Sekundäre Website"
+
+#: build/block-editor-multiple.js:4 build/block-editor-multiple.js:1
+#: src/block-editor/multiple/render.js:1
+msgid "Secondary Websites to Copy"
+msgstr "Sekundäre Websites zum kopieren"
+
+#: build/block-editor-multiple.js:4 build/block-editor-multiple.js:1
+#: src/block-editor/multiple/render.js:1
+msgid "Secondary Websites to Link"
+msgstr "Sekundäre Websites zum verknüpfen"
+
+#: includes/Multiple/Sites.php:92
+msgid "Select"
+msgstr "Auswählen"
+
+#: build/block-editor-single.js:2 build/block-editor-single.js:1
+msgid "Select a post"
+msgstr "Beitrag auswählen"
+
+#: includes/Settings.php:314
+msgid "Select the languages available for the website."
+msgstr "Wählen Sie die für die Website verfügbaren Sprachen aus."
+
+#: includes/Settings.php:278
+msgid "Select the websites that should be connected."
+msgstr "Wählen Sie die Websites aus, die verbunden werden sollen."
+
+#: build/block-editor-multiple.js:4 build/block-editor-multiple.js:1
+#: src/block-editor/multiple/render.js:1
+msgid ""
+"Select the websites where you want to create copies of the current post."
+msgstr ""
+"Websites auswählen, auf denen Kopien des aktuellen Posts erstellt werden "
+"sollen."
+
+#: build/block-editor-multiple.js:4 build/block-editor-multiple.js:1
+#: src/block-editor/multiple/render.js:1
+msgid "Select the websites where you want to link the current post."
+msgstr "Websites auswählen, auf denen der aktuelle Post verknüpft werden soll."
+
+#: includes/Main.php:81
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: includes/Single/Post.php:806
+msgid "Show all locales"
+msgstr "Alle Sprachen anzeigen"
+
+#: includes/Settings.php:124
+msgid "Single Website"
+msgstr "Einzelne Website"
+
+#: includes/Functions.php:124
+msgid "Site Title"
+msgstr "Website-Titel"
+
+#: includes/Functions.php:136
+msgid "Tagline"
+msgstr "Tagline"
 
 #: includes/Settings.php:37
 msgid "Tags"
 msgstr "Schlagwörter"
 
-#: includes/Settings.php:38
-msgid "Categories"
-msgstr "Kategorien"
-
 #: includes/Settings.php:39
 msgid "Taxonomies"
 msgstr "Taxonomien"
 
-#: includes/Settings.php:68
-msgid "Multilanguage"
-msgstr "Mehrsprachig"
+#: includes/Settings.php:316 includes/Single/Tools.php:30
+#: includes/Single/Tools.php:31 includes/Single/Tools.php:62
+msgid "Terms Translations"
+msgstr "Begriffe übersetzen"
 
-#: includes/Settings.php:74
-msgid "Multilanguage Settings"
-msgstr "Mehrsprachige Einstellungen"
+#: includes/Multiple/Main.php:159 includes/Single/Main.php:254
+msgid "The changes you made will be lost if you navigate away from this page."
+msgstr ""
+"Die von Ihnen vorgenommenen Änderungen gehen verloren, wenn Sie von dieser "
+"Seite weg navigieren."
+
+#: includes/Settings.php:333
+msgid "The page to redirect to if the translation does not exist."
+msgstr ""
+"Die Seite, auf die umgeleitet werden soll, wenn die Übersetzung nicht "
+"vorhanden ist."
+
+#: includes/Single/RestApi.php:116 includes/Single/RestApi.php:367
+msgid "The requested locale is not available."
+msgstr "Die angeforderte Sprache ist nicht verfügbar."
+
+#: includes/Multiple/RestApi.php:91 includes/Multiple/RestApi.php:162
+#: includes/Multiple/RestApi.php:225 includes/Single/RestApi.php:246
+#: includes/Single/RestApi.php:357
+msgid "The requested post type is not localizable."
+msgstr "Der angeforderte Post-Type ist nicht übersetzbar."
+
+#: includes/Multiple/RestApi.php:83 includes/Multiple/RestApi.php:154
+#: includes/Multiple/RestApi.php:215 includes/Single/RestApi.php:238
+#: includes/Single/RestApi.php:260 includes/Single/RestApi.php:349
+msgid "The requested post was not found."
+msgstr "Der angeforderte Post wurde nicht gefunden."
+
+#: includes/Multiple/RestApi.php:204 includes/Multiple/RestApi.php:238
+msgid "The requested website is not available."
+msgstr "Die angeforderte Website ist nicht verfügbar."
+
+#. translators: 1: Server PHP version number, 2: Required PHP version number.
+#: rrze-multilang.php:139
+msgid ""
+"The server is running PHP version %1$s. The plugin requires at least PHP "
+"version %2$s."
+msgstr ""
+"Auf dem Server läuft PHP Version %1$s. Das Plugin erfordert mindestens PHP "
+"Version %2$s."
+
+#. translators: 1: Server WordPress version number, 2: Required WordPress version number.
+#: rrze-multilang.php:131
+msgid ""
+"The server is running WordPress version %1$s. The plugin requires at least "
+"WordPress version %2$s."
+msgstr ""
+"Auf dem Server läuft WordPress Version %1$s. Das Plugin erfordert mindestens "
+"WordPress Version %2$s."
+
+#: includes/Multiple/Metabox.php:51 build/block-editor-multiple.js:1
+#: src/block-editor/multiple/render.js:1
+msgid "There are no websites available for translations."
+msgstr "Für Übersetzungen stehen keine Websites zur Verfügung."
+
+#: includes/Settings.php:231
+msgid "There are no websites available."
+msgstr "Es sind keine Websites verfügbar."
+
+#: includes/Settings.php:160
+msgid "There is no main website connected yet."
+msgstr "Es ist noch keine Haupt-Website verbunden."
+
+#: includes/Single/RestApi.php:190
+msgid "This post cannot be linked as a translation."
+msgstr "Dieser Beitrag kann nicht als Übersetzung verknüpft werden."
+
+#: includes/Multiple/SwitcherWidget.php:58
+#: includes/Single/SwitcherWidget.php:58
+msgid "Title:"
+msgstr "Titel:"
+
+#. translators: %s: The translated post language.
+#: includes/Single/Post.php:851
+msgid "Translate into %s"
+msgstr "Auf %s übersetzen"
+
+#: includes/Multiple/Post.php:37 includes/Single/Post.php:745
+#: includes/Single/TermsListTable.php:20
+msgid "Translation"
+msgstr "Übersetzung"
+
+#: build/block-editor-single.js:2 src/block-editor/single/render.js:1
+#: build/block-editor-single.js:1
+msgid "Translation created."
+msgstr "Übersetzung erstellt."
+
+#: build/block-editor-single.js:2 build/block-editor-single.js:1
+msgid "Translation linked."
+msgstr "Übersetzung verknüpft."
+
+#: includes/Single/Metabox.php:76 build/block-editor-single.js:1
+#: src/block-editor/single/render.js:1
+msgid "Translations"
+msgstr "Übersetzungen"
+
+#. translators: %s: the blog name
+#: build/block-editor-multiple.js:3 build/block-editor-multiple.js:1
+#: src/block-editor/multiple/render.js:1
+msgid "Unlinked from %s."
+msgstr "Verknüpfung mit %s getrennt."
+
+#: includes/Multiple/Metabox.php:92
+msgid "Update Links"
+msgstr "Verknüpfungen aktualisieren"
 
 #: includes/Settings.php:88
 msgid ""
@@ -202,261 +480,26 @@ msgstr ""
 "ist aktiviert! Der mehrsprachige Modus des Multilang-Plugins wird "
 "automatisch deaktiviert, wenn eines dieser Module aktiviert ist."
 
-#: includes/Settings.php:96 includes/Settings.php:122
-msgid "Multilanguage Mode"
-msgstr "Mehrsprachiger Modus"
+#: includes/Multiple/RestApi.php:64
+msgid "You are not allowed to access posts in the requested copy."
+msgstr "Sie dürfen nicht auf Posts in der angeforderten Kopie zugreifen."
 
-#: includes/Settings.php:102 includes/Settings.php:109
-msgid "Post Types"
-msgstr "Post-Types"
-
-#: includes/Settings.php:103 includes/Settings.php:110
-msgid "Default Page"
-msgstr "Standardseite"
-
-#: includes/Settings.php:104
-msgid "Available languages"
-msgstr "Verfügbare Sprachen"
-
-#: includes/Settings.php:107 includes/Settings.php:134
-msgid "Connection Type"
-msgstr "Verbindungstyp"
-
-#: includes/Settings.php:113
-msgid "Copy"
-msgstr "Kopieren"
-
-#: includes/Settings.php:114
-msgid "Available Websites"
-msgstr "Verfügbare Websites"
-
-#: includes/Settings.php:123
-msgid "Disabled"
-msgstr "Deaktiviert"
-
-#: includes/Settings.php:124
-msgid "Single Website"
-msgstr "Einzelne Website"
-
-#: includes/Settings.php:126
-msgid "Multiple Websites"
-msgstr "Mehrere Websites"
-
-#: includes/Settings.php:137
-msgid "&mdash; Select &mdash;"
-msgstr "&mdash; Auswählen &mdash;"
-
-#: includes/Settings.php:139 includes/Settings.php:237
-msgid "Main Website"
-msgstr "Hauptwebsite"
-
-#: includes/Settings.php:140
-msgid "Secondary Website"
-msgstr "Sekundäre Website"
-
-#: includes/Settings.php:149
-msgid "Connected to the following main website:"
-msgstr "Verbunden mit der folgenden Haupt-Website:"
-
-#: includes/Settings.php:160
-msgid "There is no main website connected yet."
-msgstr "Es ist noch keine Haupt-Website verbunden."
-
-#: includes/Settings.php:229
-msgid ""
-"Note: It is only possible to connect the websites that have activated the "
-"plugin in \"Multiple Websites\" mode and in which you are an administrator."
-msgstr ""
-"Hinweis: Es ist nur möglich, Websites zu verbinden, die das Plugin im Modus "
-"“Mehrere Websites” aktiviert haben und in denen Sie Administrator sind."
-
-#: includes/Settings.php:231
-msgid "There are no websites available."
-msgstr "Es sind keine Websites verfügbar."
-
-#: includes/Settings.php:278
-msgid "Select the websites that should be connected."
-msgstr "Wählen Sie die Websites aus, die verbunden werden sollen."
-
-#: includes/Settings.php:301
-msgid "Default Language"
-msgstr "Standardsprache"
-
-#: includes/Settings.php:314
-msgid "Select the languages available for the website."
-msgstr "Wählen Sie die für die Website verfügbaren Sprachen aus."
-
-#: includes/Settings.php:316 includes/Single/Tools.php:30
-#: includes/Single/Tools.php:31 includes/Single/Tools.php:62
-msgid "Terms Translations"
-msgstr "Begriffe übersetzen"
-
-#: includes/Settings.php:322
-msgid "&mdash; None &mdash;"
-msgstr "&mdash; Keiner &mdash;"
-
-#: includes/Settings.php:333
-msgid "The page to redirect to if the translation does not exist."
-msgstr ""
-"Die Seite, auf die umgeleitet werden soll, wenn die Übersetzung nicht "
-"vorhanden ist."
-
-#: includes/Single/Metabox.php:76 build/block-editor-single.js:1
-#: src/block-editor/single/render.js:71
-msgid "Translations"
-msgstr "Übersetzungen"
-
-#: includes/Single/Metabox.php:120 includes/Single/Metabox.php:141
-msgid "Add Translation"
-msgstr "Übersetzung hinzufügen"
-
-#. translators: followed by available languages list
-#: includes/Single/NavMenu.php:78
-msgid "Displayed on pages in"
-msgstr "Angezeigt auf Seiten in"
-
-#: includes/Single/Post.php:806
-msgid "Show all locales"
-msgstr "Alle Sprachen anzeigen"
-
-#. translators: %s: The translated post language.
-#: includes/Single/Post.php:847
-#, php-format
-msgid "Edit %s translation"
-msgstr "%s-Übersetzung bearbeiten"
-
-#. translators: %s: The translated post language.
-#: includes/Single/Post.php:851
-#, php-format
-msgid "Translate into %s"
-msgstr "Auf %s übersetzen"
-
-#: includes/Single/RestApi.php:55
+#: includes/Single/RestApi.php:94
 msgid "You are not allowed to access posts in the requested locale."
 msgstr "Sie dürfen nicht auf Beiträge in der angeforderten Sprache zugreifen."
 
-#: includes/Single/RestApi.php:220
-msgid "The requested locale is not available."
-msgstr "Die angeforderte Sprache ist nicht verfügbar."
-
-#: includes/Single/RestApi.php:230
-msgid "Failed to duplicate a post."
-msgstr "Fehler beim Duplizieren eines Posts."
-
-#. translators: %s: The language of the added translation.
-#: includes/Single/RestApi.php:287
-#, php-format
-msgid "A %s translation has been added."
-msgstr "Eine %s-Übersetzung wurde hinzugefügt."
-
-#: includes/Single/TermsListTable.php:19
-msgid "Original"
-msgstr "Original"
-
-#: includes/Single/TermsListTable.php:21
-msgid "Context"
-msgstr "Kontext"
-
-#: includes/Single/TermsListTable.php:121
-msgid "&mdash; Select Language &mdash;"
-msgstr "&mdash; Sprache auswählen &mdash;"
-
-#. translators: %s: The search term.
-#: includes/Single/Tools.php:70
-#, php-format
-msgid "Search results for &#8220;%s&#8221;"
-msgstr "Suchergebnisse für &#8220;%s&#8221;"
-
-#: includes/Single/Tools.php:85
-msgid "Search Translation"
-msgstr "Suche Übersetzung"
-
-#: includes/Single/Tools.php:117 includes/Single/Tools.php:147
-msgid "You are not allowed to edit terms translations."
-msgstr "Sie dürfen keine Übersetzungen von Begriffen bearbeiten."
+#: includes/Multiple/RestApi.php:246
+msgid "You are not allowed to copy posts to the requested website."
+msgstr "Sie dürfen keine Posts auf der angeforderten Website kopieren."
 
 #: includes/Single/Tools.php:127 includes/Single/Tools.php:156
 msgid "You are not allowed to edit terms in this locale."
 msgstr "Sie dürfen keine Begriffe in dieser Sprache bearbeiten."
 
-#. translators: %s: The user website default language.
-#: includes/Single/Users.php:104
-#, php-format
-msgid "%s &mdash; Default Language"
-msgstr "%s &mdash; Standardsprache"
+#: includes/Single/Tools.php:117 includes/Single/Tools.php:147
+msgid "You are not allowed to edit terms translations."
+msgstr "Sie dürfen keine Übersetzungen von Begriffen bearbeiten."
 
-#. translators: 1: Server WordPress version number, 2: Required WordPress version number.
-#: rrze-multilang.php:131
-#, php-format
-msgid ""
-"The server is running WordPress version %1$s. The plugin requires at least "
-"WordPress version %2$s."
-msgstr ""
-"Auf dem Server läuft WordPress Version %1$s. Das Plugin erfordert mindestens "
-"WordPress Version %2$s."
-
-#. translators: 1: Server PHP version number, 2: Required PHP version number.
-#: rrze-multilang.php:139
-#, php-format
-msgid ""
-"The server is running PHP version %1$s. The plugin requires at least PHP "
-"version %2$s."
-msgstr ""
-"Auf dem Server läuft PHP Version %1$s. Das Plugin erfordert mindestens PHP "
-"Version %2$s."
-
-#. translators: 1: The plugin name, 2: The error string.
-#: rrze-multilang.php:180
-#, php-format
-msgid "Plugins: %1$s: %2$s"
-msgstr "Plugins: %1$s: %2$s"
-
-#. translators: 1: the post title, 2: the blog name
-#: build/block-editor-multiple.js:2 src/block-editor/multiple/render.js:109
-msgid "Linked to %1$s on %2$s."
-msgstr "Mit %1$s auf %2$s verknüpft."
-
-#. translators: %s: the blog name
-#: build/block-editor-multiple.js:3 src/block-editor/multiple/render.js:119
-msgid "Unlinked from %s."
-msgstr "Verknüpfung mit %s getrennt."
-
-#: build/block-editor-multiple.js:3 src/block-editor/multiple/render.js:239
-msgid "Copy To"
-msgstr "Kopieren nach"
-
-#: build/block-editor-multiple.js:4 src/block-editor/multiple/render.js:259
-msgid "Add Copy"
-msgstr "Kopie erstellen"
-
-#: build/block-editor-multiple.js:4 src/block-editor/multiple/render.js:278
-msgid "Secondary Websites to Link"
-msgstr "Sekundäre Websites zum verknüpfen"
-
-#: build/block-editor-multiple.js:4 src/block-editor/multiple/render.js:281
-msgid "Select the websites where you want to link the current post."
-msgstr "Websites auswählen, auf denen der aktuelle Post verknüpft werden soll."
-
-#: build/block-editor-multiple.js:4 src/block-editor/multiple/render.js:289
-msgid "Secondary Websites to Copy"
-msgstr "Sekundäre Websites zum kopieren"
-
-#: build/block-editor-multiple.js:4 src/block-editor/multiple/render.js:292
-msgid ""
-"Select the websites where you want to create copies of the current post."
-msgstr ""
-"Websites auswählen, auf denen Kopien des aktuellen Posts erstellt werden "
-"sollen."
-
-#: build/block-editor-single.js:1 src/block-editor/single/render.js:103
-msgid "Translation created."
-msgstr "Übersetzung erstellt."
-
-#: build/block-editor-single.js:1 src/block-editor/single/render.js:111
-msgid "Edit Post"
-msgstr "Post bearbeiten"
-
-#. translators: %s: Language name.
-#: build/block-editor-single.js:2 src/block-editor/single/render.js:136
-msgid "Add %s"
-msgstr "%s hinzufügen"
+#: includes/Multiple/RestApi.php:43
+msgid "You are not allowed to link posts."
+msgstr "Sie dürfen keine Posts verknüpfen."
