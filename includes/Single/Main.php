@@ -223,17 +223,17 @@ class Main
         $assetFile = include plugin()->getPath('build') . 'block-editor-single.asset.php';
 
         wp_enqueue_script(
-            '292882e06552f8bb23727601be8ff691',
+            'rrze-multilang-block-editor-single',
             plugins_url('build/block-editor-single.js', plugin()->getBasename()),
             $assetFile['dependencies'] ?? [],
             $assetFile['version'] ?? plugin()->getVersion()
         );
 
         if (empty($this->localizeArgs)) $this->setLocalizeArgs();
-        wp_localize_script('292882e06552f8bb23727601be8ff691', 'rrzeMultilang', $this->localizeArgs);
+        wp_localize_script('rrze-multilang-block-editor-single', 'rrzeMultilang', $this->localizeArgs);
 
         wp_set_script_translations(
-            '292882e06552f8bb23727601be8ff691',
+            'rrze-multilang-block-editor-single',
             'rrze-multilang',
             plugin()->getPath('languages')
         );

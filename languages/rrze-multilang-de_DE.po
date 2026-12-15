@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: RRZE Multilang 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rrze-multilang\n"
 "POT-Creation-Date: 2025-09-05T15:33:57+00:00\n"
-"PO-Revision-Date: 2026-12-15 15:31+0000\n"
+"PO-Revision-Date: 2026-12-15 16:13+0000\n"
 "Last-Translator: \n"
 "Language-Team: Deutsch\n"
 "Language: de_DE\n"
@@ -50,11 +50,6 @@ msgstr "Eine Kopie wurde zu %s hinzugefügt."
 msgid "A translation already exists in this language."
 msgstr "Es gibt bereits eine Übersetzung in dieser Sprache."
 
-#. translators: %s: Language name.
-#: build/block-editor-single.js:3
-msgid "Add %s"
-msgstr "%s hinzufügen"
-
 #: includes/Multiple/Metabox.php:130
 msgid "Add a Copy"
 msgstr "Kopie erstellen"
@@ -62,6 +57,11 @@ msgstr "Kopie erstellen"
 #: build/block-editor-multiple.js:4
 msgid "Add Copy"
 msgstr "Kopie erstellen"
+
+#. translators: %s: Language name.
+#: build/block-editor-single.js:3
+msgid "Add new %s translation"
+msgstr "Neue Übersetzung für %s hinzufügen"
 
 #: includes/Single/Metabox.php:120 includes/Single/Metabox.php:141
 msgid "Add Translation"
@@ -213,6 +213,11 @@ msgstr "Mehrere Websites"
 #: includes/Multiple/Post.php:121
 msgid "No title"
 msgstr "Kein Titel"
+
+#. translators: %s: Language name.
+#: build/block-editor-single.js
+msgid "No posts found in %s"
+msgstr "Keine Beiträge in %s gefunden"
 
 #: includes/Multiple/Sites.php:34 build/block-editor-single.js:1
 msgid "None"
