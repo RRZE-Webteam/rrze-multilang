@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: RRZE Multilang 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rrze-multilang\n"
 "POT-Creation-Date: 2025-09-05T15:33:57+00:00\n"
-"PO-Revision-Date: 2026-12-15 16:14+0000\n"
+"PO-Revision-Date: 2026-12-16 15:29+0000\n"
 "Last-Translator: \n"
 "Language-Team: Deutsch (Sie)\n"
 "Language: de_DE_formal\n"
@@ -35,12 +35,12 @@ msgstr "&mdash; Auswählen &mdash;"
 msgid "&mdash; Select Language &mdash;"
 msgstr "&mdash; Sprache auswählen &mdash;"
 
-#: includes/Single/RestApi.php:175 includes/Single/RestApi.php:206
+#: includes/Single/RestApi.php:192 includes/Single/RestApi.php:242
 msgid "(no title)"
 msgstr "(kein Titel)"
 
 #. translators: %s: The language of the added translation.
-#: includes/Single/RestApi.php:434
+#: includes/Single/RestApi.php:495
 msgid "A %s translation has been added."
 msgstr "Eine %s-Übersetzung wurde hinzugefügt."
 
@@ -50,13 +50,9 @@ msgstr "Eine %s-Übersetzung wurde hinzugefügt."
 msgid "A copy has been added to %s."
 msgstr "Eine Kopie wurde zu %s hinzugefügt."
 
-#: includes/Single/RestApi.php:121
+#: includes/Single/RestApi.php:134
 msgid "A translation already exists in this language."
 msgstr "Es gibt bereits eine Übersetzung in dieser Sprache."
-
-#: src/block-editor/single/render.js:1
-msgid "Add %s"
-msgstr "%s hinzufügen"
 
 #: includes/Multiple/Metabox.php:130
 msgid "Add a Copy"
@@ -68,7 +64,8 @@ msgid "Add Copy"
 msgstr "Kopie erstellen"
 
 #. translators: %s: Language name.
-#: build/block-editor-single.js:3 build/block-editor-single.js:1
+#: build/block-editor-single.js:3 src/block-editor/single/render.js:1
+#: build/block-editor-single.js:1
 msgid "Add new %s translation"
 msgstr "Neue Übersetzung für %s hinzufügen"
 
@@ -148,13 +145,25 @@ msgstr "Post bearbeiten"
 msgid "Failed to copy a post."
 msgstr "Fehler beim Kopieren eines Posts."
 
-#: includes/Single/RestApi.php:377
+#: includes/Single/RestApi.php:438
 msgid "Failed to duplicate a post."
 msgstr "Fehler beim Duplizieren eines Posts."
 
-#: includes/Single/RestApi.php:126
+#: includes/Single/RestApi.php:227
+msgid "Failed to link the translation."
+msgstr "Übersetzung konnte nicht verknüpft werden."
+
+#: includes/Single/RestApi.php:139
 msgid "Failed to save the language."
 msgstr "Sprache konnte nicht gespeichert werden."
+
+#: includes/Single/RestApi.php:236
+msgid "Failed to unlink the previous translation."
+msgstr "Vorherige Verknüpfung konnte nicht aufgehoben werden."
+
+#: includes/Single/RestApi.php:266
+msgid "Failed to unlink the translation."
+msgstr "Verknüpfung konnte nicht aufgehoben werden."
 
 #: includes/Settings.php:36
 msgid "Featured Image"
@@ -170,7 +179,7 @@ msgstr "https://blogs.fau.de/webworking/"
 msgid "https://github.com/RRZE-Webteam/rrze-multilang"
 msgstr "https://github.com/RRZE-Webteam/rrze-multilang"
 
-#: includes/Single/RestApi.php:155
+#: includes/Single/RestApi.php:170
 msgid "Invalid translation request."
 msgstr "Ungültige Übersetzungsanfrage."
 
@@ -193,7 +202,8 @@ msgid "Language switcher widget."
 msgstr "Sprachwechsler-Widget."
 
 #. translators: %s: Language name.
-#: build/block-editor-single.js:2 build/block-editor-single.js:1
+#: build/block-editor-single.js:2 src/block-editor/single/render.js:1
+#: build/block-editor-single.js:1
 msgid "Link existing %s translation"
 msgstr "Verknüpfe bestehende Übersetzung in %s"
 
@@ -224,14 +234,13 @@ msgstr "RRZE-Multilang Einstellungen"
 msgid "Multiple Websites"
 msgstr "Mehrere Websites"
 
+#: build/block-editor-single.js:2 build/block-editor-single.js:1
+msgid "No posts found in %s"
+msgstr "Keine Beiträge in %s gefunden"
+
 #: includes/Multiple/Post.php:121
 msgid "No title"
 msgstr "Kein Titel"
-
-#. translators: %s: Language name.
-#: build/block-editor-single.js
-msgid "No posts found in %s"
-msgstr "Keine Beiträge in %s gefunden"
 
 #: includes/Multiple/Sites.php:34 build/block-editor-single.js:1
 #: src/block-editor/single/render.js:1
@@ -306,7 +315,8 @@ msgstr "Sekundäre Websites zum verknüpfen"
 msgid "Select"
 msgstr "Auswählen"
 
-#: build/block-editor-single.js:2 build/block-editor-single.js:1
+#: build/block-editor-single.js:2 src/block-editor/single/render.js:1
+#: build/block-editor-single.js:1
 msgid "Select a post"
 msgstr "Beitrag auswählen"
 
@@ -376,19 +386,19 @@ msgstr ""
 "Die Seite, auf die umgeleitet werden soll, wenn die Übersetzung nicht "
 "vorhanden ist."
 
-#: includes/Single/RestApi.php:116 includes/Single/RestApi.php:367
+#: includes/Single/RestApi.php:129 includes/Single/RestApi.php:428
 msgid "The requested locale is not available."
 msgstr "Die angeforderte Sprache ist nicht verfügbar."
 
 #: includes/Multiple/RestApi.php:91 includes/Multiple/RestApi.php:162
-#: includes/Multiple/RestApi.php:225 includes/Single/RestApi.php:246
-#: includes/Single/RestApi.php:357
+#: includes/Multiple/RestApi.php:225 includes/Single/RestApi.php:307
+#: includes/Single/RestApi.php:418
 msgid "The requested post type is not localizable."
 msgstr "Der angeforderte Post-Type ist nicht übersetzbar."
 
 #: includes/Multiple/RestApi.php:83 includes/Multiple/RestApi.php:154
-#: includes/Multiple/RestApi.php:215 includes/Single/RestApi.php:238
-#: includes/Single/RestApi.php:260 includes/Single/RestApi.php:349
+#: includes/Multiple/RestApi.php:215 includes/Single/RestApi.php:299
+#: includes/Single/RestApi.php:321 includes/Single/RestApi.php:410
 msgid "The requested post was not found."
 msgstr "Der angeforderte Post wurde nicht gefunden."
 
@@ -427,9 +437,13 @@ msgstr "Es sind keine Websites verfügbar."
 msgid "There is no main website connected yet."
 msgstr "Es ist noch keine Haupt-Website verbunden."
 
-#: includes/Single/RestApi.php:190
+#: includes/Single/RestApi.php:208
 msgid "This post cannot be linked as a translation."
 msgstr "Dieser Beitrag kann nicht als Übersetzung verknüpft werden."
+
+#: includes/Single/RestApi.php:262
+msgid "This translation cannot be unlinked."
+msgstr "Diese Verknüpfung kann nicht gelöst werden."
 
 #: includes/Multiple/SwitcherWidget.php:58
 #: includes/Single/SwitcherWidget.php:58
@@ -451,7 +465,7 @@ msgstr "Übersetzung"
 msgid "Translation created."
 msgstr "Übersetzung erstellt."
 
-#: build/block-editor-single.js:2 build/block-editor-single.js:1
+#: build/block-editor-single.js:1 src/block-editor/single/render.js:1
 msgid "Translation linked."
 msgstr "Übersetzung verknüpft."
 
@@ -484,7 +498,7 @@ msgstr ""
 msgid "You are not allowed to access posts in the requested copy."
 msgstr "Sie dürfen nicht auf Posts in der angeforderten Kopie zugreifen."
 
-#: includes/Single/RestApi.php:94
+#: includes/Single/RestApi.php:107
 msgid "You are not allowed to access posts in the requested locale."
 msgstr "Sie dürfen nicht auf Beiträge in der angeforderten Sprache zugreifen."
 
@@ -499,6 +513,10 @@ msgstr "Sie dürfen keine Begriffe in dieser Sprache bearbeiten."
 #: includes/Single/Tools.php:117 includes/Single/Tools.php:147
 msgid "You are not allowed to edit terms translations."
 msgstr "Sie dürfen keine Übersetzungen von Begriffen bearbeiten."
+
+#: includes/Single/RestApi.php:212
+msgid "You are not allowed to edit this translation."
+msgstr "Sie sind nicht berechtigt, diese Übersetzung zu bearbeiten."
 
 #: includes/Multiple/RestApi.php:43
 msgid "You are not allowed to link posts."

@@ -1,6 +1,6 @@
 import { PluginDocumentSettingPanel } from "@wordpress/edit-post";
 import { PanelRow, Button, SelectControl, Spinner } from "@wordpress/components";
-import { useEffect, useRef, useState } from "@wordpress/element";
+import { useEffect, useRef, useState, createInterpolateElement } from "@wordpress/element";
 import { dispatch, useSelect } from "@wordpress/data";
 import { sprintf, __ } from "@wordpress/i18n";
 import apiFetch from "@wordpress/api-fetch";
@@ -56,7 +56,7 @@ export default function LanguagePanel() {
 
         let active = true;
         Object.keys(rrzeMultilang.availableLanguages).forEach((code) => {
-            if (translations[code]?.postId || code === locale) {
+            if (code === locale) {
                 return;
             }
             apiFetch({
@@ -127,29 +127,74 @@ export default function LanguagePanel() {
         );
     };
 
+    const changeTranslation = (code, postId) => {
+        const previousTranslation = translations[code] || {};
+        if (!postId && !previousTranslation.postId) {
+            return;
+        }
+        if (postId && String(previousTranslation.postId) === postId) {
+            return;
+        }
+
+        setTranslations((previous) => ({
+            ...previous,
+            [code]: { ...previous[code], creating: true },
+        }));
+
+        apiFetch({
+            path: postId
+                ? `/rrze-multilang/v1/posts/${currentPost.id}/translations/${code}/link/${postId}`
+                : `/rrze-multilang/v1/posts/${currentPost.id}/translations/${code}`,
+            method: postId ? "POST" : "DELETE",
+        }).then((post) => {
+            setTranslations((previous) => ({
+                ...previous,
+                [code]: postId ? { ...post, creating: false } : {},
+            }));
+            setCandidates((previous) => ({ ...previous, [code]: undefined }));
+            if (postId) {
+                dispatch("core/notices").createInfoNotice(
+                    __("Translation linked.", "rrze-multilang"),
+                    { type: "snackbar", speak: true }
+                );
+            }
+        }).catch((error) => {
+            setTranslations((previous) => ({
+                ...previous,
+                [code]: { ...previous[code], creating: false },
+            }));
+            dispatch("core/notices").createErrorNotice(error.message, { type: "snackbar" });
+        });
+    };
+
     const Translations = () => {
         const listItems = [];
 
         Object.entries(translations).forEach(([key, value]) => {
-            if (value.editLink && value.postTitle) {
-                listItems.push(
-                    <li key={key}>
-                        <a href={value.editLink} rel="noopener noreferrer">
-                            {value.postTitle}
-                        </a>
-                        <br />
-                        <em>{getLanguage(key)}</em>
-                    </li>
-                );
-            } else if (value.postTitle) {
-                listItems.push(
-                    <li key={key}>
-                        {value.postTitle}
-                        <br />
-                        <em>{getLanguage(key)}</em>
-                    </li>
-                );
+            if (!value.postId) {
+                return;
             }
+
+            const options = (candidates[key] || []).map((post) => ({
+                value: String(post.id),
+                label: post.title,
+            }));
+            if (!options.some((option) => option.value === String(value.postId))) {
+                options.unshift({ value: String(value.postId), label: value.postTitle });
+            }
+
+            listItems.push(
+                <li key={key}>
+                    <SelectControl
+                        label={getLanguage(key)}
+                        value={String(value.postId)}
+                        options={[{ value: "", label: __("None", "rrze-multilang") }, ...options]}
+                        disabled={!value.editLink || value.creating || savingLocale || locale !== savedLocale || !Array.isArray(candidates[key])}
+                        onChange={(postId) => changeTranslation(key, postId)}
+                    />
+                    {value.creating && <Spinner />}
+                </li>
+            );
         });
 
         const ListItems = (props) => {
@@ -173,35 +218,6 @@ export default function LanguagePanel() {
     };
 
     const AddTranslation = () => {
-        const linkTranslation = (code, postId) => {
-            if (!postId) {
-                return;
-            }
-            setTranslations((previous) => ({
-                ...previous,
-                [code]: { ...previous[code], creating: true },
-            }));
-            apiFetch({
-                path: `/rrze-multilang/v1/posts/${currentPost.id}/translations/${code}/link/${postId}`,
-                method: "POST",
-            }).then((post) => {
-                setTranslations((previous) => ({
-                    ...previous,
-                    [code]: { ...post, creating: false },
-                }));
-                dispatch("core/notices").createInfoNotice(
-                    __("Translation linked.", "rrze-multilang"),
-                    { type: "snackbar", speak: true }
-                );
-            }).catch((error) => {
-                setTranslations((previous) => ({
-                    ...previous,
-                    [code]: { ...previous[code], creating: false },
-                }));
-                dispatch("core/notices").createErrorNotice(error.message, { type: "snackbar" });
-            });
-        };
-
         const addTranslation = (locale) => {
             const translationsAlt = { ...translations };
 
@@ -251,24 +267,25 @@ export default function LanguagePanel() {
                 return;
             }
 
-            const linkLabel = sprintf(
-                /* translators: %s: Language name. */
-                __("Link existing %s translation", "rrze-multilang"),
-                getLanguage(key)
-            );
+            /* translators: %s: Language name. */
+            const linkLabelTemplate = __("Link existing %s translation", "rrze-multilang");
+            const linkLabel = sprintf(linkLabelTemplate, getLanguage(key));
+            const [beforeLanguage, afterLanguage] = linkLabelTemplate.split("%s");
 
             listItems.push(
                 <li key={key}>
                     <strong style={{ display: "block", marginBottom: "8px" }}>
-                        {linkLabel}
+                        {beforeLanguage}<em>{getLanguage(key)}</em>{afterLanguage}
                     </strong>
                     {candidates[key] === undefined && <Spinner />}
                     {Array.isArray(candidates[key]) && candidates[key].length === 0 && (
                         <p style={{ marginBottom: 0 }}>
-                            {sprintf(
-                                /* translators: %s: Language name. */
-                                __("No posts found in %s", "rrze-multilang"),
-                                getLanguage(key)
+                            {createInterpolateElement(
+                                sprintf(
+                                    __("No posts found in %s", "rrze-multilang"),
+                                    "<em>" + getLanguage(key) + "</em>"
+                                ),
+                                { em: <em /> }
                             )}
                         </p>
                     )}
@@ -285,15 +302,17 @@ export default function LanguagePanel() {
                                 })),
                             ]}
                             disabled={value.creating || savingLocale || locale !== savedLocale}
-                            onChange={(postId) => linkTranslation(key, postId)}
+                            onChange={(postId) => changeTranslation(key, postId)}
                         />
                     )}
                     <Button
                         isSecondary
                         style={{
+                            display: "inline-block",
                             marginTop: "8px",
                             whiteSpace: "normal",
                             height: "auto",
+                            minHeight: "44px",
                             maxWidth: "100%",
                             textAlign: "center",
                         }}
@@ -302,10 +321,13 @@ export default function LanguagePanel() {
                             addTranslation(key);
                         }}
                     >
-                        {sprintf(
-                            /* translators: %s: Language name. */
-                            __("Add new %s translation", "rrze-multilang"),
-                            getLanguage(key)
+                        {createInterpolateElement(
+                            sprintf(
+                                /* translators: %s: Language name. */
+                                __("Add new %s translation", "rrze-multilang"),
+                                "<em>" + getLanguage(key) + "</em>"
+                            ),
+                            { em: <em /> }
                         )}
                     </Button>
                     {value.creating && <Spinner />}
