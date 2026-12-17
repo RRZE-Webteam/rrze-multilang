@@ -81,6 +81,19 @@ class RestApi
             'rrze-multilang/v1',
             '/posts/(?P<id>\d+)/translations/(?P<locale>' . $localePattern . ')',
             [
+                'methods' => \WP_REST_Server::DELETABLE,
+                'callback' => [$this, 'restUnlinkPostTranslation'],
+                'permission_callback' => function (\WP_REST_Request $request) {
+                    return current_user_can('edit_post', (int) $request['id'])
+                        && current_user_can('rrze_multilang_access_locale', $request['locale']);
+                },
+            ]
+        );
+
+        register_rest_route(
+            'rrze-multilang/v1',
+            '/posts/(?P<id>\d+)/translations/(?P<locale>' . $localePattern . ')',
+            [
                 'methods' => \WP_REST_Server::CREATABLE,
                 'callback' => [$this, 'restCreatePostTranslation'],
                 'permission_callback' => function (\WP_REST_Request $request) {
@@ -134,6 +147,8 @@ class RestApi
 
     private function validTranslationPair($post, $candidate, $locale)
     {
+        $existing = $post ? (Post::getPostTranslations($post->ID)[$locale] ?? null) : null;
+
         return $post && $candidate
             && $post->ID !== $candidate->ID
             && Post::isLocalizablePostType($post->post_type)
@@ -142,8 +157,8 @@ class RestApi
             && Post::getPostLocale($candidate->ID) === $locale
             && Post::getPostLocale($post->ID) !== $locale
             && !in_array($candidate->post_status, ['trash', 'auto-draft'], true)
-            && !Post::getPostTranslations($candidate->ID)
-            && !isset(Post::getPostTranslations($post->ID)[$locale]);
+            && (($existing && $existing->ID === $candidate->ID)
+                || !Post::getPostTranslations($candidate->ID));
     }
 
     public function restTranslationCandidates(\WP_REST_Request $request)
@@ -164,8 +179,10 @@ class RestApi
         ]);
 
         $candidates = [];
+        $currentTranslation = Post::getPostTranslations($post->ID)[$locale] ?? null;
         foreach ($query->posts as $candidateId) {
-            if (!current_user_can('edit_post', $candidateId)) {
+            if (!current_user_can('edit_post', $candidateId)
+                && (!$currentTranslation || $currentTranslation->ID !== $candidateId)) {
                 continue;
             }
             $candidate = get_post($candidateId);
@@ -173,11 +190,73 @@ class RestApi
                 $candidates[] = [
                     'id' => $candidateId,
                     'title' => $candidate->post_title ?: __('(no title)', 'rrze-multilang'),
+                    'parentId' => (int) $candidate->post_parent,
+                    'menuOrder' => (int) $candidate->menu_order,
                 ];
             }
         }
 
-        return rest_ensure_response($candidates);
+        return rest_ensure_response($this->orderTranslationCandidates(
+            $candidates,
+            is_post_type_hierarchical($post->post_type)
+        ));
+    }
+
+    private function orderTranslationCandidates(array $candidates, bool $hierarchical): array
+    {
+        if (!$hierarchical) {
+            return array_map(static function ($candidate) {
+                return [
+                    'id' => $candidate['id'],
+                    'title' => $candidate['title'],
+                    'depth' => 0,
+                ];
+            }, $candidates);
+        }
+
+        $byId = array_column($candidates, null, 'id');
+        $children = [];
+        foreach ($candidates as $candidate) {
+            $parentId = isset($byId[$candidate['parentId']])
+                ? $candidate['parentId'] : 0;
+            $children[$parentId][] = $candidate;
+        }
+
+        foreach ($children as &$siblings) {
+            usort($siblings, static function ($a, $b) {
+                return ($a['menuOrder'] <=> $b['menuOrder'])
+                    ?: strnatcasecmp($a['title'], $b['title'])
+                    ?: ($a['id'] <=> $b['id']);
+            });
+        }
+        unset($siblings);
+
+        $ordered = [];
+        $visited = [];
+        $walk = function ($parentId, $depth) use (&$walk, &$ordered, &$visited, $children) {
+            foreach ($children[$parentId] ?? [] as $candidate) {
+                if (isset($visited[$candidate['id']])) {
+                    continue;
+                }
+                $visited[$candidate['id']] = true;
+                $ordered[] = [
+                    'id' => $candidate['id'],
+                    'title' => $candidate['title'],
+                    'depth' => $depth,
+                ];
+                $walk($candidate['id'], $depth + 1);
+            }
+        };
+
+        $walk(0, 0);
+        foreach ($byId as $candidateId => $candidate) {
+            if (!isset($visited[$candidateId])) {
+                $walk($candidate['parentId'], 0);
+                $walk($candidateId, 0);
+            }
+        }
+
+        return $ordered;
     }
 
     public function restLinkPostTranslation(\WP_REST_Request $request)
@@ -185,9 +264,14 @@ class RestApi
         $post = get_post((int) $request['id']);
         $candidate = get_post((int) $request['candidate']);
         $locale = $request['locale'];
+        $existing = $post ? (Post::getPostTranslations($post->ID)[$locale] ?? null) : null;
 
         if (!$this->validTranslationPair($post, $candidate, $locale)) {
             return new \WP_Error('rrze_multilang_invalid_translation', __('This post cannot be linked as a translation.', 'rrze-multilang'), ['status' => 400]);
+        }
+
+        if ($existing && !current_user_can('edit_post', $existing->ID)) {
+            return new \WP_Error('rrze_multilang_translation_forbidden', __('You are not allowed to edit this translation.', 'rrze-multilang'), ['status' => 403]);
         }
 
         $source = get_post_meta($post->ID, '_rrze_multilang_single_source', true);
@@ -199,13 +283,52 @@ class RestApi
             }
         }
 
-        update_post_meta($candidate->ID, '_rrze_multilang_single_source', $source);
+        if (!$existing || $existing->ID !== $candidate->ID) {
+            $candidateSource = get_post_meta($candidate->ID, '_rrze_multilang_single_source', true);
+            if (!update_post_meta($candidate->ID, '_rrze_multilang_single_source', $source)) {
+                return new \WP_Error('rrze_multilang_link_failed', __('Failed to link the translation.', 'rrze-multilang'), ['status' => 500]);
+            }
+
+            if ($existing && !$this->detachTranslation($existing)) {
+                if ($candidateSource) {
+                    update_post_meta($candidate->ID, '_rrze_multilang_single_source', $candidateSource);
+                } else {
+                    delete_post_meta($candidate->ID, '_rrze_multilang_single_source');
+                }
+                return new \WP_Error('rrze_multilang_unlink_failed', __('Failed to unlink the previous translation.', 'rrze-multilang'), ['status' => 500]);
+            }
+        }
 
         return rest_ensure_response([
             'postId' => $candidate->ID,
             'postTitle' => $candidate->post_title ?: __('(no title)', 'rrze-multilang'),
             'editLink' => get_edit_post_link($candidate->ID, 'raw'),
         ]);
+    }
+
+    private function detachTranslation($post)
+    {
+        $newSource = 'rrze-multilang-' . wp_generate_uuid4();
+        return (bool) update_post_meta($post->ID, '_rrze_multilang_single_source', $newSource);
+    }
+
+    public function restUnlinkPostTranslation(\WP_REST_Request $request)
+    {
+        $post = get_post((int) $request['id']);
+        $locale = $request['locale'];
+        $existing = $post ? (Post::getPostTranslations($post->ID)[$locale] ?? null) : null;
+
+        if (!$post || !Post::isLocalizablePostType($post->post_type)
+            || !Locale::isAvailableLocale($locale) || !$existing
+            || !current_user_can('edit_post', $existing->ID)) {
+            return new \WP_Error('rrze_multilang_invalid_translation', __('This translation cannot be unlinked.', 'rrze-multilang'), ['status' => 400]);
+        }
+
+        if (!$this->detachTranslation($existing)) {
+            return new \WP_Error('rrze_multilang_unlink_failed', __('Failed to unlink the translation.', 'rrze-multilang'), ['status' => 500]);
+        }
+
+        return rest_ensure_response(['postId' => $existing->ID]);
     }
 
     public function restLanguages(\WP_REST_Request $request)
