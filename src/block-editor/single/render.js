@@ -177,7 +177,7 @@ export default function LanguagePanel() {
 
             const options = (candidates[key] || []).map((post) => ({
                 value: String(post.id),
-                label: post.title,
+                label: getCandidateLabel(post),
             }));
             if (!options.some((option) => option.value === String(value.postId))) {
                 options.unshift({ value: String(value.postId), label: value.postTitle });
@@ -298,7 +298,7 @@ export default function LanguagePanel() {
                                 { value: "", label: __("Select a post", "rrze-multilang") },
                                 ...candidates[key].map((post) => ({
                                     value: String(post.id),
-                                    label: post.title,
+                                    label: getCandidateLabel(post),
                                 })),
                             ]}
                             disabled={value.creating || savingLocale || locale !== savedLocale}
@@ -363,4 +363,8 @@ const getLanguage = (locale) => {
     return rrzeMultilang.availableLanguages[locale]
         ? rrzeMultilang.availableLanguages[locale]
         : locale;
+};
+
+const getCandidateLabel = (post) => {
+    return "— ".repeat(post.depth || 0) + post.title;
 };

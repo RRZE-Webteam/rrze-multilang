@@ -190,11 +190,73 @@ class RestApi
                 $candidates[] = [
                     'id' => $candidateId,
                     'title' => $candidate->post_title ?: __('(no title)', 'rrze-multilang'),
+                    'parentId' => (int) $candidate->post_parent,
+                    'menuOrder' => (int) $candidate->menu_order,
                 ];
             }
         }
 
-        return rest_ensure_response($candidates);
+        return rest_ensure_response($this->orderTranslationCandidates(
+            $candidates,
+            is_post_type_hierarchical($post->post_type)
+        ));
+    }
+
+    private function orderTranslationCandidates(array $candidates, bool $hierarchical): array
+    {
+        if (!$hierarchical) {
+            return array_map(static function ($candidate) {
+                return [
+                    'id' => $candidate['id'],
+                    'title' => $candidate['title'],
+                    'depth' => 0,
+                ];
+            }, $candidates);
+        }
+
+        $byId = array_column($candidates, null, 'id');
+        $children = [];
+        foreach ($candidates as $candidate) {
+            $parentId = isset($byId[$candidate['parentId']])
+                ? $candidate['parentId'] : 0;
+            $children[$parentId][] = $candidate;
+        }
+
+        foreach ($children as &$siblings) {
+            usort($siblings, static function ($a, $b) {
+                return ($a['menuOrder'] <=> $b['menuOrder'])
+                    ?: strnatcasecmp($a['title'], $b['title'])
+                    ?: ($a['id'] <=> $b['id']);
+            });
+        }
+        unset($siblings);
+
+        $ordered = [];
+        $visited = [];
+        $walk = function ($parentId, $depth) use (&$walk, &$ordered, &$visited, $children) {
+            foreach ($children[$parentId] ?? [] as $candidate) {
+                if (isset($visited[$candidate['id']])) {
+                    continue;
+                }
+                $visited[$candidate['id']] = true;
+                $ordered[] = [
+                    'id' => $candidate['id'],
+                    'title' => $candidate['title'],
+                    'depth' => $depth,
+                ];
+                $walk($candidate['id'], $depth + 1);
+            }
+        };
+
+        $walk(0, 0);
+        foreach ($byId as $candidateId => $candidate) {
+            if (!isset($visited[$candidateId])) {
+                $walk($candidate['parentId'], 0);
+                $walk($candidateId, 0);
+            }
+        }
+
+        return $ordered;
     }
 
     public function restLinkPostTranslation(\WP_REST_Request $request)
